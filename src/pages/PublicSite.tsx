@@ -76,7 +76,7 @@ export default function PublicSite() {
     <>
       <header className="topbar glass-nav">
         <div className="wrap topbar-inner">
-          <a className="wordmark" href="#/">Rautia<span>.</span></a>
+          <a className="wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia<span>.</span></a>
           <button
             className="menu-btn"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -92,7 +92,6 @@ export default function PublicSite() {
             <a className="glass-pill" href="#needs" onClick={() => setMenuOpen(false)}>Needs</a>
             <a className="glass-pill" href="#meetings" onClick={() => setMenuOpen(false)}>Meetings</a>
             <a className="glass-pill" href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
-            <a className="admin-link glass-pill" href="#/admin">Admin</a>
           </nav>
         </div>
       </header>
@@ -253,7 +252,7 @@ export default function PublicSite() {
                 </div>
               <div className="gallery">
                   {media.length === 0 && (
-                    <div className="empty">No photos or videos yet. The admin adds them after each meeting.</div>
+                    <div className="empty">No photos or videos yet. New ones appear here after each meeting.</div>
                   )}
                   {media.map((m) => (
                     <figure className="glass-panel" key={m.id}>
@@ -276,17 +275,15 @@ export default function PublicSite() {
         <div className="wrap">
           <div className="footer-grid">
             <div>
-              <a className="wordmark" href="#/">Rautia<span>.</span></a>
+              <a className="wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia<span>.</span></a>
               <p style={{ marginTop: 12 }}>
                 A small site about the Rautia people — their history, their
                 lives, their beliefs, and what they need. Meetings and photos
-                are kept up to date by the community admin.
+                are kept up to date after each gathering.
               </p>
             </div>
             <div>
               <p>
-                <a href="#/admin">Admin portal</a>
-                <br />
                 <a href="#meetings">Next meeting</a>
                 <br />
                 <a href="#prayer">Prayer points</a>

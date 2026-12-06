@@ -41,6 +41,29 @@ function nextSundayAtTen(): string {
   return d.toISOString();
 }
 
+/** A given day at 10:00 local time, as an ISO string. */
+function atTen(d: Date): string {
+  const copy = new Date(d);
+  copy.setHours(10, 0, 0, 0);
+  return copy.toISOString();
+}
+
+/** The chosen date read back in plain words, so the admin can check it
+ *  at a glance instead of trusting the date picker. */
+function datePreview(iso: string): string | null {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  const when = d.toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  const time = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+  const past = d.getTime() < Date.now();
+  return `That's ${when} at ${time}${past ? ' — in the past, so it will show under past meetings.' : '.'}`;
+}
+
 type Tab = 'meetings' | 'media' | 'how';
 
 export default function Admin() {
@@ -59,6 +82,7 @@ export default function Admin() {
   const [drag, setDrag] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [formErrors, setFormErrors] = useState<{ title?: string; date?: string }>({});
   const toastTimer = useRef<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -122,16 +146,32 @@ export default function Admin() {
     setTab('meetings');
     setEditing(null);
     setDraft(m);
+    setFormErrors({});
   }
 
   function startEdit(m: Meeting) {
     setEditing(m);
     setDraft({ ...m, nextTopics: [...m.nextTopics], mediaIds: [...m.mediaIds] });
+    setFormErrors({});
   }
 
   function saveDraft(e: React.FormEvent) {
     e.preventDefault();
-    if (!draft || !draft.title.trim()) return;
+    if (!draft) return;
+    // Validate in words, not silence: a missing title or date used to
+    // do nothing at all, which read as a broken save button.
+    const errors: { title?: string; date?: string } = {};
+    if (!draft.title.trim()) {
+      errors.title = 'Give the meeting a title — it shows on the public site.';
+    }
+    if (Number.isNaN(new Date(draft.date).getTime())) {
+      errors.date = 'Pick a date and time for the meeting.';
+    }
+    setFormErrors(errors);
+    if (errors.title || errors.date) {
+      document.getElementById(errors.title ? 'm-title' : 'm-date')?.focus();
+      return;
+    }
     const saved: Meeting = editing ? { ...draft, sample: false } : draft;
     const list = editing
       ? meetings.map((m) => (m.id === editing.id ? saved : m))
@@ -140,6 +180,7 @@ export default function Admin() {
     saveMeetings(list);
     setDraft(null);
     setEditing(null);
+    setFormErrors({});
     setSavedId(saved.id);
     showToast('Meeting saved — it now shows on the public site');
   }
@@ -267,86 +308,154 @@ export default function Admin() {
                   meeting can talk about. The public site updates as soon as
                   you save.
                 </p>
-                <form onSubmit={saveDraft}>
-                  <div className="form-grid">
-                    <div className="field">
-                      <label htmlFor="m-title">Meeting title</label>
-                      <input
-                        id="m-title"
-                        value={draft.title}
-                        onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                        placeholder="e.g. Education, clean water and winter"
-                        required
-                      />
+                <form onSubmit={saveDraft} noValidate>
+                  <div className="form-step">1 — When is it?</div>
+                  <div className="field">
+                    <label htmlFor="m-date">Date &amp; time</label>
+                    <input
+                      id="m-date"
+                      type="datetime-local"
+                      value={toInputValue(draft.date)}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setDraft({ ...draft, date: v ? new Date(v).toISOString() : '' });
+                        setFormErrors((prev) => ({ ...prev, date: undefined }));
+                      }}
+                      aria-invalid={!!formErrors.date}
+                      aria-describedby="m-date-preview"
+                      required
+                    />
+                    {formErrors.date && <p className="field-error" role="alert">{formErrors.date}</p>}
+                    <div className="quick-picks" aria-label="Quick dates">
+                      <button
+                        type="button"
+                        className="quick-pick"
+                        onClick={() => setDraft({ ...draft, date: nextSundayAtTen() })}
+                      >
+                        Next Sunday 10:00
+                      </button>
+                      <button
+                        type="button"
+                        className="quick-pick"
+                        onClick={() => {
+                          const d = new Date();
+                          d.setDate(d.getDate() + 1);
+                          setDraft({ ...draft, date: atTen(d) });
+                        }}
+                      >
+                        Tomorrow 10:00
+                      </button>
+                      <button
+                        type="button"
+                        className="quick-pick"
+                        onClick={() => setDraft({ ...draft, date: atTen(new Date()) })}
+                      >
+                        Today 10:00
+                      </button>
                     </div>
-                    <div className="field">
-                      <label htmlFor="m-date">Date &amp; time</label>
-                      <input
-                        id="m-date"
-                        type="datetime-local"
-                        value={toInputValue(draft.date)}
-                        onChange={(e) => setDraft({ ...draft, date: new Date(e.target.value).toISOString() })}
-                        required
-                      />
-                    </div>
-                    <div className="field full">
-                      <label htmlFor="m-location">Location</label>
-                      <input
-                        id="m-location"
-                        value={draft.location}
-                        onChange={(e) => setDraft({ ...draft, location: e.target.value })}
-                      />
-                    </div>
-                    <div className="field full">
-                      <label htmlFor="m-summary">What we spoke about — or will talk about</label>
-                      <textarea
-                        id="m-summary"
-                        value={draft.summary}
-                        onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
-                        placeholder="A short paragraph. For a past meeting, what was actually said and decided. For the next one, what it is about."
-                      />
-                    </div>
-                    <div className="field full">
-                      <label htmlFor="m-topics">What we can talk about next — one per line</label>
-                      <textarea
-                        id="m-topics"
-                        value={draft.nextTopics.join('\n')}
-                        onChange={(e) =>
-                          setDraft({
-                            ...draft,
-                            nextTopics: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
-                          })
-                        }
-                        placeholder={'Children’s education and school fees\nClean water and indoor plumbing'}
-                      />
-                    </div>
-                    <div className="field full">
-                      <label>Photos &amp; videos from this meeting</label>
-                      {media.length === 0 ? (
-                        <p className="hint">No media yet — upload some under Photos &amp; videos first.</p>
-                      ) : (
-                        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                          {media.map((m) => (
-                            <label key={m.id} style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: '0.92rem', width: 'max-content', maxWidth: '100%' }}>
-                              <input
-                                type="checkbox"
-                                checked={draft.mediaIds.includes(m.id)}
-                                onChange={(e) =>
-                                  setDraft({
-                                    ...draft,
-                                    mediaIds: e.target.checked
-                                      ? [...draft.mediaIds, m.id]
-                                      : draft.mediaIds.filter((x) => x !== m.id),
-                                  })
-                                }
-                              />
-                              <span>{m.caption}</span>
-                            </label>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                    {datePreview(draft.date) && (
+                      <p className="date-preview" id="m-date-preview">{datePreview(draft.date)}</p>
+                    )}
                   </div>
+
+                  <div className="form-step">2 — What is it about?</div>
+                  <div className="field">
+                    <label htmlFor="m-title">Meeting title</label>
+                    <input
+                      id="m-title"
+                      value={draft.title}
+                      onChange={(e) => {
+                        setDraft({ ...draft, title: e.target.value });
+                        setFormErrors((prev) => ({ ...prev, title: undefined }));
+                      }}
+                      placeholder="e.g. Education, clean water and winter"
+                      aria-invalid={!!formErrors.title}
+                      required
+                    />
+                    {formErrors.title ? (
+                      <p className="field-error" role="alert">{formErrors.title}</p>
+                    ) : (
+                      <p className="hint">Short and plain — this is the headline on the public site.</p>
+                    )}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="m-location">3 — Where?</label>
+                    <input
+                      id="m-location"
+                      value={draft.location}
+                      onChange={(e) => setDraft({ ...draft, location: e.target.value })}
+                      placeholder="Community hall, village centre"
+                    />
+                  </div>
+
+                  <div className="form-step">4 — What was said?</div>
+                  <div className="field">
+                    <label htmlFor="m-summary">
+                      {new Date(draft.date).getTime() < Date.now()
+                        ? 'What was spoken about'
+                        : 'What will we talk about'}
+                    </label>
+                    <textarea
+                      id="m-summary"
+                      value={draft.summary}
+                      onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
+                      placeholder={
+                        new Date(draft.date).getTime() < Date.now()
+                          ? 'What was actually said and decided. Two or three sentences are enough.'
+                          : 'A short paragraph about what this meeting is for.'
+                      }
+                    />
+                  </div>
+
+                  <div className="form-step">5 — What can we talk about next?</div>
+                  <div className="field">
+                    <label htmlFor="m-topics">Next topics — one per line</label>
+                    <textarea
+                      id="m-topics"
+                      value={draft.nextTopics.join('\n')}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          nextTopics: e.target.value.split('\n').map((s) => s.trim()).filter(Boolean),
+                        })
+                      }
+                      placeholder={'Children’s education and school fees\nClean water and indoor plumbing'}
+                    />
+                    <p className="hint">These show on the public site under “What we can talk about”.</p>
+                  </div>
+
+                  <div className="form-step">6 — Photos &amp; videos from this meeting</div>
+                  <div className="field">
+                    {media.length === 0 ? (
+                      <p className="hint">No media yet — upload some under Photos &amp; videos first.</p>
+                    ) : (
+                      <div>
+                        {media.map((m) => (
+                          <label className="media-pick" key={m.id}>
+                            <input
+                              type="checkbox"
+                              checked={draft.mediaIds.includes(m.id)}
+                              onChange={(e) =>
+                                setDraft({
+                                  ...draft,
+                                  mediaIds: e.target.checked
+                                    ? [...draft.mediaIds, m.id]
+                                    : draft.mediaIds.filter((x) => x !== m.id),
+                                })
+                              }
+                            />
+                            {m.kind === 'video' ? (
+                              <span className="media-thumb-video">Video</span>
+                            ) : (
+                              <img src={m.url} alt="" />
+                            )}
+                            <span>{m.caption}</span>
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
                   <div className="form-actions">
                     <button className="btn btn-primary" type="submit">Save meeting</button>
                     <button className="btn glass-btn" type="button" onClick={() => { setDraft(null); setEditing(null); }}>Cancel</button>
