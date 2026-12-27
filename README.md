@@ -27,7 +27,9 @@ typed them, in every language. The admin portal itself stays in English.
   Needs, Prayer Points, the next meeting with a live countdown, past
   meetings, and a photo/video gallery. The story text was supplied by
   the site owner; the two images are illustrations, not photographs of
-  named people.
+  named people. A short **From Wikipedia** section adds the 1812 revolt,
+  the tea-garden migration, clan marriage rules and the OBC / ST-list
+  classification, in all three languages.
 - **Admin portal** — passcode gate, dashboard (next meeting, counts),
   Meetings (add / edit / delete: title, date & time, location, what was
   spoken about, what the next meeting can talk about, attach photos),
@@ -60,8 +62,11 @@ and uploads are saved in the browser (localStorage). To go live:
 
 ## Design
 
-Built with the Impeccable clarity lens (see `DESIGN.md`): warm paper,
-terracotta + deep green + gold hairlines, Fraunces display type with
-Inter body, strict type steps, hairline rules instead of cards, drawn
-SVG icons only. Public site = Read mode, admin = Operate mode.
+The public site follows the Oui Will language (see `DESIGN.md`): monochrome
+(white `#FFFFFF`, ink `#111111`, grey `#8A8A8A`, hairlines `#E5E5E5`, black
+footer), a full-screen pinned hero with a tunnel of concentric rings and a
+bold **Rautia People** headline, serif section titles, word-by-word lead
+reveals on scroll, and text-link calls to action — no filled buttons, no
+glass pills. The admin portal keeps the warm-paper Liquid Glass look
+(Fraunces display type with Inter body, terracotta + deep green + gold).
 Responsive from phone (390px) to desktop.

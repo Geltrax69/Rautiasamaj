@@ -60,6 +60,16 @@ export type UiStrings = {
   footerNote: string;
   language: string;
   docTitle: string;
+  scrollExplore: string;
+  wikiTitle: string;
+  wikiLead: string;
+  wikiHistoryHead: string;
+  wikiPresentHead: string;
+  wikiClassHead: string;
+  wikiHistory: string;
+  wikiPresent: string;
+  wikiClass: string;
+  wikiSource: string;
 };
 
 export const UI: Record<Lang, UiStrings> = {
@@ -72,7 +82,7 @@ export const UI: Record<Lang, UiStrings> = {
     navNeeds: 'Needs',
     navMeetings: 'Meetings',
     navGallery: 'Gallery',
-    heroTitle: 'The Rautia people',
+    heroTitle: 'Rautia People',
     heroStandfirst:
       'Farmers of Bangladesh and northeast India — a people with a long history, a language of their own, and a village life that has barely changed in generations.',
     readStory: 'Read their story',
@@ -98,6 +108,20 @@ export const UI: Record<Lang, UiStrings> = {
       'Images on this site are illustrations, not photographs of named people. The story text was supplied by the site owner.',
     language: 'Language',
     docTitle: 'Rautia — The Rautia People, History & Community',
+    scrollExplore: 'Scroll to Explore',
+    wikiTitle: 'From Wikipedia',
+    wikiLead:
+      'Rautia is a Hindu caste community of Kshatriya varna origin. Its mother-tongue culture is Sadani, known as Nagpuri or Sadri, found in Jharkhand, Bihar, Chhattisgarh, Odisha, Assam and Bengal — and in Nepal and Bangladesh too.',
+    wikiHistoryHead: 'History',
+    wikiPresentHead: 'Present circumstances',
+    wikiClassHead: 'Official classification',
+    wikiHistory:
+      'In 1812, Jagirdar Bakhtar Say and Parganait Mundal Singh rebelled against excessive tax imposition. Under British rule, many Rautia migrated from their homeland to Assam, Bengal and Nepal to work in the tea gardens, and became natives of those states.',
+    wikiPresent:
+      'The community has several clans. Marriage within the same clan is forbidden; marriage between different clans is allowed.',
+    wikiClass:
+      'Rautia are listed as Other Backward Class in Jharkhand, Chhattisgarh and Odisha. In 2016, the Dr Ram Dayal Munda Tribal Research Institute recommended their inclusion in the Scheduled Tribe list, noting their primitive features, distinctive culture and social, educational and economic backwardness. Jharkhand sent the proposal to the Ministry of Tribal Affairs, Government of India.',
+    wikiSource: 'Source: Wikipedia — Rautia',
   },
   hi: {
     menu: 'मेनू',
@@ -134,6 +158,20 @@ export const UI: Record<Lang, UiStrings> = {
       'इस साइट की तस्वीरें चित्र हैं, नामित लोगों की फ़ोटोग्राफ़ नहीं। कहानी का पाठ साइट के मालिक ने दिया है।',
     language: 'भाषा',
     docTitle: 'रौतिया — रौतिया लोग, इतिहास और समुदाय',
+    scrollExplore: 'नीचे देखें',
+    wikiTitle: 'विकिपीडिया से',
+    wikiLead:
+      'रौतिया क्षत्रिय वर्ण मूल का एक हिंदू जाति समुदाय है। इसकी मातृभाषा संस्कृति सादानी है, जिसे नागपुरी या सादरी कहा जाता है, जो झारखंड, बिहार, छत्तीसगढ़, ओडिशा, असम और बंगाल में पाई जाती है — और नेपाल व बांग्लादेश में भी।',
+    wikiHistoryHead: 'इतिहास',
+    wikiPresentHead: 'वर्तमान परिस्थितियाँ',
+    wikiClassHead: 'आधिकारिक वर्गीकरण',
+    wikiHistory:
+      '1812 में जागीरदार बख्तर साय और परगनैत मुंडल सिंह ने अत्यधिक कर लगाने के खिलाफ विद्रोह किया। ब्रिटिश शासन के दौरान कई रौतिया अपने मूल स्थान से असम, बंगाल और नेपाल चले गए और वहाँ चाय बागानों में काम करने लगे, और उन राज्यों के निवासी बन गए।',
+    wikiPresent:
+      'इस समुदाय के कई गोत्र हैं। एक ही गोत्र में विवाह वर्जित है; अलग-अलग गोत्रों के बीच विवाह की अनुमति है।',
+    wikiClass:
+      'रौतिया झारखंड, छत्तीसगढ़ और ओडिशा में अन्य पिछड़ा वर्ग की सूची में शामिल हैं। 2016 में डॉ. राम दयाल मुंडा जनजातीय शोध संस्थान ने उन्हें अनुसूचित जनजाति की सूची में शामिल करने की सिफारिश की, उनकी आदिम विशेषताओं, विशिष्ट संस्कृति और सामाजिक, शैक्षिक व आर्थिक पिछड़ेपन का हवाला देते हुए। झारखंड ने यह प्रस्ताव भारत सरकार के जनजातीय कार्य मंत्रालय को भेजा।',
+    wikiSource: 'स्रोत: विकिपीडिया — रौतिया',
   },
   or: {
     menu: 'ମେନୁ',
@@ -170,6 +208,20 @@ export const UI: Record<Lang, UiStrings> = {
       'ଏହି ସାଇଟ୍‌ର ଚିତ୍ରଗୁଡ଼ିକ ଚିତ୍ରାଙ୍କନ, ନାମିତ ଲୋକଙ୍କ ଫଟୋଗ୍ରାଫ୍ ନୁହେଁ। କାହାଣୀର ପାଠ ସାଇଟ୍ ମାଲିକଙ୍କ ଦ୍ୱାରା ଦିଆଯାଇଛି।',
     language: 'ଭାଷା',
     docTitle: 'ରାଉତିଆ — ରାଉତିଆ ଲୋକ, ଇତିହାସ ଏବଂ ସମୁଦାୟ',
+    scrollExplore: 'ତଳକୁ ଦେଖନ୍ତୁ',
+    wikiTitle: 'ଉଇକିପିଡ଼ିଆରୁ',
+    wikiLead:
+      'ରାଉତିଆ କ୍ଷତ୍ରିୟ ବର୍ଣ୍ଣ ମୂଳର ଏକ ହିନ୍ଦୁ ଜାତି ସମୁଦାୟ। ଏହାର ମାତୃଭାଷା ସଂସ୍କୃତି ସାଦାନୀ, ଯାହାକୁ ନାଗପୁରୀ ବା ସାଦ୍ରୀ କୁହାଯାଏ, ଯାହା ଝାଡ଼ଖଣ୍ଡ, ବିହାର, ଛତିଶଗଡ଼, ଓଡ଼ିଶା, ଆସାମ ଏବଂ ବଙ୍ଗଳାରେ ମିଳେ — ଏବଂ ନେପାଳ ଓ ବାଂଲାଦେଶରେ ମଧ୍ୟ।',
+    wikiHistoryHead: 'ଇତିହାସ',
+    wikiPresentHead: 'ବର୍ତ୍ତମାନ ପରିସ୍ଥିତି',
+    wikiClassHead: 'ସରକାରୀ ବର୍ଗୀକରଣ',
+    wikiHistory:
+      '1812 ମସିହାରେ ଜାଗିରଦାର ବଖ୍ତର ସାୟ ଏବଂ ପରଗନୈତ ମୁଣ୍ଡଲ ସିଂହ ଅତ୍ୟଧିକ କର ଆଦାୟ ବିରୁଦ୍ଧରେ ବିଦ୍ରୋହ କରିଥିଲେ। ବ୍ରିଟିଶ ଶାସନ ସମୟରେ ଅନେକ ରାଉତିଆ ନିଜ ମାଟି ଛାଡ଼ି ଆସାମ, ବଙ୍ଗଳା ଏବଂ ନେପାଳକୁ ଯାଇ ଚା ବଗିଚାରେ କାମ କଲେ ଏବଂ ସେହି ରାଜ୍ୟମାନଙ୍କର ବାସିନ୍ଦା ହୋଇଗଲେ।',
+    wikiPresent:
+      'ଏହି ସମୁଦାୟର ଅନେକ ଗୋତ୍ର ଅଛି। ଏକା ଗୋତ୍ର ଭିତରେ ବିବାହ ନିଷେଧ; ଭିନ୍ନ ଗୋତ୍ର ମଧ୍ୟରେ ବିବାହକୁ ଅନୁମତି ଅଛି।',
+    wikiClass:
+      'ରାଉତିଆମାନେ ଝାଡ଼ଖଣ୍ଡ, ଛତିଶଗଡ଼ ଏବଂ ଓଡ଼ିଶାରେ ଅନ୍ୟାନ୍ୟ ପଛୁଆ ବର୍ଗ ତାଲିକାରେ ଅଛନ୍ତି। 2016 ମସିହାରେ ଡା. ରାମ ଦୟାଲ ମୁଣ୍ଡା ଆଦିବାସୀ ଗବେଷଣା ପ୍ରତିଷ୍ଠାନ ସେମାନଙ୍କୁ ଅନୁସୂଚିତ ଜନଜାତି ତାଲିକାରେ ସାମିଲ କରିବାକୁ ସୁପାରିଶ କରିଥିଲା, ସେମାନଙ୍କ ଆଦିମ ବୈଶିଷ୍ଟ୍ୟ, ସ୍ୱତନ୍ତ୍ର ସଂସ୍କୃତି ଏବଂ ସାମାଜିକ, ଶୈକ୍ଷିକ ଓ ଆର୍ଥିକ ପଛୁଆପଣକୁ ଦର୍ଶାଇ। ଝାଡ଼ଖଣ୍ଡ ଏହି ପ୍ରସ୍ତାବ ଭାରତ ସରକାରଙ୍କ ଜନଜାତୀୟ ବ୍ୟାପାର ମନ୍ତ୍ରଣାଳୟକୁ ପଠାଇଥିଲା।',
+    wikiSource: 'ଉତ୍ସ: ଉଇକିପିଡ଼ିଆ — ରାଉତିଆ',
   },
 };
 
