@@ -381,11 +381,21 @@ export default function PublicSite({
             <Reveal>
               <p className="oui-eyebrow">{wikiIndex}</p>
               <h2 className="oui-title">{t.wikiTitle}</h2>
-              <WordReveal text={t.wikiLead} className="oui-lead" />
+              <p className="oui-wiki-note">{t.wikiNote}</p>
+              <div className="oui-wiki-facts">
+                {t.wikiFacts.map((f) => (
+                  <div className="oui-wiki-fact" key={f.label}>
+                    <div className="k">{f.label}</div>
+                    <div className="v">{f.value}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="oui-wiki-intro">{t.wikiIntro}</p>
               <div className="oui-wiki-grid">
                 <div>
                   <h3>{t.wikiHistoryHead}</h3>
-                  <p>{t.wikiHistory}</p>
+                  <p>{t.wikiHistoryA}</p>
+                  <p>{t.wikiHistoryB}</p>
                 </div>
                 <div>
                   <h3>{t.wikiPresentHead}</h3>
@@ -393,9 +403,19 @@ export default function PublicSite({
                 </div>
                 <div>
                   <h3>{t.wikiClassHead}</h3>
-                  <p>{t.wikiClass}</p>
+                  <p>{t.wikiClassA}</p>
+                  <p>{t.wikiClassB}</p>
                 </div>
               </div>
+              <div className="oui-wiki-refs">
+                <h3>{t.wikiRefsHead}</h3>
+                <ol>
+                  {t.wikiRefs.map((r, i) => (
+                    <li key={i}>{r}</li>
+                  ))}
+                </ol>
+              </div>
+              <p className="oui-source">{t.wikiCategories}</p>
               <p className="oui-source">{t.wikiSource}</p>
             </Reveal>
           </div>
