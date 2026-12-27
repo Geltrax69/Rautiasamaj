@@ -87,11 +87,11 @@ function Tunnel() {
       </defs>
       <rect width="800" height="800" fill="url(#tunnel-bg)" />
       {rings}
-      <circle cx="400" cy="392" r="58" fill="none" stroke="#c7d2dc" strokeOpacity="0.35" strokeWidth="10" />
-      <circle cx="400" cy="420" r="148" fill="none" stroke="url(#metal)" strokeWidth="26" />
-      <circle cx="400" cy="420" r="148" fill="none" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="26" strokeDasharray="4 10" />
-      <circle cx="400" cy="568" r="11" fill="#3fae5a" />
-      <circle cx="400" cy="568" r="20" fill="none" stroke="#3fae5a" strokeOpacity="0.5" strokeWidth="2" />
+      <circle cx="400" cy="430" r="52" fill="none" stroke="#c7d2dc" strokeOpacity="0.35" strokeWidth="10" />
+      <circle cx="400" cy="465" r="132" fill="none" stroke="url(#metal)" strokeWidth="26" />
+      <circle cx="400" cy="465" r="132" fill="none" stroke="#ffffff" strokeOpacity="0.25" strokeWidth="26" strokeDasharray="4 10" />
+      <circle cx="400" cy="597" r="11" fill="#3fae5a" />
+      <circle cx="400" cy="597" r="20" fill="none" stroke="#3fae5a" strokeOpacity="0.5" strokeWidth="2" />
     </svg>
   );
 }
