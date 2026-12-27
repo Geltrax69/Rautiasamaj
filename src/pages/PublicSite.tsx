@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Reveal from '../components/Reveal';
 import { IconArrow, IconCalendar, IconPin } from '../components/icons';
-import { FACTS, FESTIVALS, PRAYER_POINTS, SECTIONS } from '../data/content';
+import { CONTENT, LANGS, LOCALES, UI, type Lang, type UiStrings } from '../i18n';
 import {
   loadMedia,
   loadMeetings,
@@ -10,8 +10,8 @@ import {
   type Meeting,
 } from '../services/store';
 
-function fmtDate(iso: string) {
-  return new Date(iso).toLocaleDateString('en-GB', {
+function fmtDate(iso: string, locale: string) {
+  return new Date(iso).toLocaleDateString(locale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -19,8 +19,8 @@ function fmtDate(iso: string) {
   });
 }
 
-function fmtTime(iso: string) {
-  return new Date(iso).toLocaleTimeString('en-GB', {
+function fmtTime(iso: string, locale: string) {
+  return new Date(iso).toLocaleTimeString(locale, {
     hour: 'numeric',
     minute: '2-digit',
   });
@@ -43,56 +43,102 @@ function useCountdown(target: string | null) {
   };
 }
 
-function NextCallout({ meeting }: { meeting: Meeting | null }) {
+function NextCallout({
+  meeting,
+  t,
+  locale,
+}: {
+  meeting: Meeting | null;
+  t: UiStrings;
+  locale: string;
+}) {
   const cd = useCountdown(meeting?.date ?? null);
   if (!meeting || !cd) return null;
   return (
     <div className="next-callout">
       <div>
-        <div className="label">Next meeting</div>
-        <div className="when">{fmtDate(meeting.date)}</div>
+        <div className="label">{t.nextMeeting}</div>
+        <div className="when">{fmtDate(meeting.date, locale)}</div>
         <div className="meta">
-          {fmtTime(meeting.date)} · {meeting.location}
+          {fmtTime(meeting.date, locale)} · {meeting.location}
         </div>
       </div>
-      <div className="countdown" aria-label="Time until the next meeting">
-        <div className="cd"><b>{cd.days}</b><span>days</span></div>
-        <div className="cd"><b>{String(cd.hours).padStart(2, '0')}</b><span>hrs</span></div>
-        <div className="cd"><b>{String(cd.mins).padStart(2, '0')}</b><span>min</span></div>
-        <div className="cd"><b>{String(cd.secs).padStart(2, '0')}</b><span>sec</span></div>
+      <div className="countdown" aria-label={t.countdownLabel}>
+        <div className="cd"><b>{cd.days}</b><span>{t.days}</span></div>
+        <div className="cd"><b>{String(cd.hours).padStart(2, '0')}</b><span>{t.hrs}</span></div>
+        <div className="cd"><b>{String(cd.mins).padStart(2, '0')}</b><span>{t.min}</span></div>
+        <div className="cd"><b>{String(cd.secs).padStart(2, '0')}</b><span>{t.sec}</span></div>
       </div>
     </div>
   );
 }
 
-export default function PublicSite() {
+function LanguageSwitcher({
+  lang,
+  onLangChange,
+  label,
+}: {
+  lang: Lang;
+  onLangChange: (l: Lang) => void;
+  label: string;
+}) {
+  return (
+    <div className="lang-switch" role="group" aria-label={label}>
+      {LANGS.map((l) => (
+        <button
+          key={l.code}
+          type="button"
+          className={`lang-btn${lang === l.code ? ' active' : ''}`}
+          aria-pressed={lang === l.code}
+          onClick={() => onLangChange(l.code)}
+        >
+          {l.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function PublicSite({
+  lang,
+  onLangChange,
+}: {
+  lang: Lang;
+  onLangChange: (l: Lang) => void;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [meetings] = useState(loadMeetings);
   const [media] = useState(loadMedia);
   const next = nextMeeting(meetings);
   const past = pastMeetings(meetings);
+  const t = UI[lang];
+  const c = CONTENT[lang];
+  const locale = LOCALES[lang];
 
   return (
     <>
       <header className="topbar glass-nav">
         <div className="wrap topbar-inner">
           <a className="wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia<span>.</span></a>
-          <button
-            className="menu-btn"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? 'Close' : 'Menu'}
-          </button>
           <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="Sections">
-            <a className="glass-pill" href="#history" onClick={() => setMenuOpen(false)}>History</a>
-            <a className="glass-pill" href="#lives" onClick={() => setMenuOpen(false)}>Lives</a>
-            <a className="glass-pill" href="#beliefs" onClick={() => setMenuOpen(false)}>Beliefs</a>
-            <a className="glass-pill" href="#needs" onClick={() => setMenuOpen(false)}>Needs</a>
-            <a className="glass-pill" href="#meetings" onClick={() => setMenuOpen(false)}>Meetings</a>
-            <a className="glass-pill" href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
+            <a className="glass-pill" href="#history" onClick={() => setMenuOpen(false)}>{t.navHistory}</a>
+            <a className="glass-pill" href="#lives" onClick={() => setMenuOpen(false)}>{t.navLives}</a>
+            <a className="glass-pill" href="#beliefs" onClick={() => setMenuOpen(false)}>{t.navBeliefs}</a>
+            <a className="glass-pill" href="#needs" onClick={() => setMenuOpen(false)}>{t.navNeeds}</a>
+            <a className="glass-pill" href="#meetings" onClick={() => setMenuOpen(false)}>{t.navMeetings}</a>
+            <a className="glass-pill" href="#gallery" onClick={() => setMenuOpen(false)}>{t.navGallery}</a>
           </nav>
+          <div className="topbar-actions">
+            <LanguageSwitcher lang={lang} onLangChange={onLangChange} label={t.language} />
+            <button
+              className="menu-btn"
+              aria-label={menuOpen ? t.close : t.menu}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? t.close : t.menu}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -102,33 +148,29 @@ export default function PublicSite() {
             <div className="hero-grid">
               <div className="glass-panel hero-copy">
                 <hr className="hero-rule" />
-                <h1>The Rautia people</h1>
-                <p className="standfirst">
-                  Farmers of Bangladesh and northeast India — a people with a
-                  long history, a language of their own, and a village life
-                  that has barely changed in generations.
-                </p>
+                <h1>{t.heroTitle}</h1>
+                <p className="standfirst">{t.heroStandfirst}</p>
                 <div className="hero-actions">
                   <a className="btn btn-primary" href="#history">
-                    Read their story <IconArrow size={16} />
+                    {t.readStory} <IconArrow size={16} />
                   </a>
                   <a className="btn glass-btn" href="#meetings">
-                    <IconCalendar size={16} /> Next meeting
+                    <IconCalendar size={16} /> {t.nextMeeting}
                   </a>
                 </div>
               </div>
               <figure className="hero-media">
-                <img src="/images/fields.jpg" alt="Illustration of rice and millet fields at harvest in rural Bangladesh" />
-                <figcaption>Rice and millet fields at harvest — illustration</figcaption>
+                <img src="/images/fields.jpg" alt={t.heroCaption} />
+                <figcaption>{t.heroCaption}</figcaption>
               </figure>
             </div>
-            <NextCallout meeting={next} />
+            <NextCallout meeting={next} t={t} locale={locale} />
           </div>
         </section>
 
         <div className="facts">
           <div className="wrap facts-grid glass-panel">
-            {FACTS.map((f) => (
+            {c.facts.map((f) => (
               <div className="fact" key={f.label}>
                 <div className="k">{f.label}</div>
                 <div className="v">{f.value}</div>
@@ -137,7 +179,7 @@ export default function PublicSite() {
           </div>
         </div>
 
-        {SECTIONS.map((s, i) => (
+        {c.sections.map((s, i) => (
           <section className="section" id={s.id} key={s.id}>
             <div className="wrap">
               <Reveal>
@@ -156,7 +198,7 @@ export default function PublicSite() {
                 <Reveal delay={80}>
                   <div className="glass-panel festival-panel">
                     <div className="festival-list">
-                      {FESTIVALS.map((f) => (
+                      {c.festivals.map((f) => (
                         <div className="festival-row" key={f.name}>
                           <h3>{f.name}</h3>
                           <p>{f.note}</p>
@@ -164,8 +206,8 @@ export default function PublicSite() {
                       ))}
                     </div>
                     <figure className="festival-figure">
-                      <img src="/images/diwali.jpg" alt="Illustration of clay oil lamps glowing at dusk for Diwali" />
-                      <figcaption>Diwali, the festival of lights — illustration</figcaption>
+                      <img src="/images/diwali.jpg" alt={t.diwaliCaption} />
+                      <figcaption>{t.diwaliCaption}</figcaption>
                     </figure>
                   </div>
                 </Reveal>
@@ -179,11 +221,11 @@ export default function PublicSite() {
             <Reveal>
               <div className="glass-panel prayer-panel">
                 <div className="section-head">
-                  <h2>Prayer Points</h2>
+                  <h2>{t.prayerTitle}</h2>
                   <span className="index">05</span>
                 </div>
                 <ul className="prayer-list">
-                  {PRAYER_POINTS.map((p) => (
+                  {c.prayerPoints.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
@@ -197,42 +239,42 @@ export default function PublicSite() {
             <Reveal>
               <div className="glass-panel section-panel">
                 <div className="section-head">
-                  <h2>Meetings</h2>
+                  <h2>{t.meetingsTitle}</h2>
                   <span className="index">06</span>
                 </div>
               {next ? (
                 <div className="meeting-feature glass-panel-strong">
-                  <span className="badge badge-next">Next meeting</span>
+                  <span className="badge badge-next">{t.nextMeeting}</span>
                   <h3>{next.title}</h3>
                   <div className="date-line">
-                    <span><b>{fmtDate(next.date)}</b> · {fmtTime(next.date)}</span>
+                    <span><b>{fmtDate(next.date, locale)}</b> · {fmtTime(next.date, locale)}</span>
                     <span><IconPin size={14} /> {next.location}</span>
                   </div>
                   <p style={{ marginTop: 14 }}>{next.summary}</p>
                   {next.nextTopics.length > 0 && (
                     <>
-                      <div className="topics-head">What we can talk about</div>
+                      <div className="topics-head">{t.topicsHead}</div>
                       <ul className="topics">
-                        {next.nextTopics.map((t) => (
-                          <li key={t}>{t}</li>
+                        {next.nextTopics.map((topic) => (
+                          <li key={topic}>{topic}</li>
                         ))}
                       </ul>
                     </>
                   )}
                 </div>
               ) : (
-                <div className="empty-state">No meeting is scheduled yet. Check back soon.</div>
+                <div className="empty-state">{t.noMeeting}</div>
               )}
               {past.length > 0 && (
                 <div className="past-list glass-panel">
                   {past.map((m) => (
                     <article className="past-row" key={m.id}>
-                      <span className="date">{fmtDate(m.date)}</span>
+                      <span className="date">{fmtDate(m.date, locale)}</span>
                       <div>
                         <h3>{m.title}</h3>
                         <p>{m.summary}</p>
                       </div>
-                      <span className="tag">Past meeting</span>
+                      <span className="tag">{t.pastMeeting}</span>
                     </article>
                   ))}
                 </div>
@@ -247,12 +289,12 @@ export default function PublicSite() {
             <Reveal>
               <div className="glass-panel section-panel">
                 <div className="section-head">
-                  <h2>Gallery</h2>
+                  <h2>{t.galleryTitle}</h2>
                   <span className="index">07</span>
                 </div>
               <div className="gallery">
                   {media.length === 0 && (
-                    <div className="empty">No photos or videos yet. New ones appear here after each meeting.</div>
+                    <div className="empty">{t.galleryEmpty}</div>
                   )}
                   {media.map((m) => (
                     <figure className="glass-panel" key={m.id}>
@@ -276,24 +318,17 @@ export default function PublicSite() {
           <div className="footer-grid">
             <div>
               <a className="wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Rautia<span>.</span></a>
-              <p style={{ marginTop: 12 }}>
-                A small site about the Rautia people — their history, their
-                lives, their beliefs, and what they need. Meetings and photos
-                are kept up to date after each gathering.
-              </p>
+              <p style={{ marginTop: 12 }}>{t.footerAbout}</p>
             </div>
             <div>
               <p>
-                <a href="#meetings">Next meeting</a>
+                <a href="#meetings">{t.nextMeeting}</a>
                 <br />
-                <a href="#prayer">Prayer points</a>
+                <a href="#prayer">{t.prayerTitle}</a>
               </p>
             </div>
           </div>
-          <p className="note">
-            Images on this site are illustrations, not photographs of named
-            people. The story text was supplied by the site owner.
-          </p>
+          <p className="note">{t.footerNote}</p>
         </div>
       </footer>
     </>

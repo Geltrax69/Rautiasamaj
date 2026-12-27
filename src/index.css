@@ -25,7 +25,7 @@
   --radius: 14px;
   --max: 1080px;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", "Noto Sans Devanagari", "Noto Sans Oriya", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ---- shared glass tokens (Builder 1 + Builder 2) ---- */
@@ -37,6 +37,15 @@
   --glass-shadow: 0 8px 32px rgba(30, 26, 20, 0.10);
   --glass-shadow-sm: 0 2px 12px rgba(30, 26, 20, 0.08);
   --glass-radius: 20px;
+}
+
+/* Fraunces has no Devanagari or Odia glyphs, so headings, display
+   copy and the wordmark fall back to the body font (Noto Sans
+   Devanagari / Oriya, self-hosted) in those languages. */
+html[lang="hi"] :is(h1, h2, h3, .wordmark, .fact .v, .section .lead, .next-callout .when, .next-callout .cd b),
+html[lang="or"] :is(h1, h2, h3, .wordmark, .fact .v, .section .lead, .next-callout .when, .next-callout .cd b) {
+  font-family: var(--font-body);
+  letter-spacing: 0;
 }
 
 * { box-sizing: border-box; }
@@ -140,6 +149,33 @@ img, video { display: block; max-width: 100%; }
 .nav a.admin-link { color: var(--green); font-weight: 600; }
 .menu-btn { display: none; background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); box-shadow: 0 0 0 1px var(--glass-edge); border-radius: 999px; padding: 10px 16px; min-height: 44px; color: var(--ink); font-weight: 600; }
 .menu-btn:active { transform: scale(0.97); }
+
+/* ---------- language switcher ---------- */
+/* Segmented glass pill in the top bar, always visible (it sits outside
+   the collapsing nav). The choice is remembered in localStorage. */
+.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.lang-switch {
+  display: flex; gap: 2px; padding: 3px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-sm);
+  border-radius: 999px;
+}
+.lang-btn {
+  border: 0; background: transparent; border-radius: 999px;
+  padding: 7px 11px; min-height: 36px;
+  font-size: 0.85rem; font-weight: 600; color: var(--muted);
+  white-space: nowrap;
+}
+.lang-btn:hover { color: var(--ink); }
+.lang-btn.active {
+  background: var(--glass-bg-strong);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-sm);
+}
+.lang-btn:active { transform: scale(0.97); }
 
 /* ---------- buttons ---------- */
 .btn {

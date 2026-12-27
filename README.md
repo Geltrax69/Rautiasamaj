@@ -15,6 +15,12 @@ npm run build      # production build in dist/
 Public site: `/` — Admin portal: `/#/admin` (demo passcode `rautia2026`,
 change it with `VITE_ADMIN_PASSCODE`).
 
+**Languages:** the public site reads in English, Hindi (हिन्दी) and Odia
+(ଓଡ଼ିଆ) — switch from the top bar; the choice is remembered. The
+story, prayer points, festivals, facts, navigation, dates and countdown
+all translate. Meeting titles and summaries stay exactly as the admin
+typed them, in every language. The admin portal itself stays in English.
+
 ## What is inside
 
 - **Public site** — History, Lives, Beliefs (with the four festivals),
