@@ -85,6 +85,10 @@ The public site follows the Oui Will language (see `DESIGN.md`): monochrome
 footer), a full-screen pinned hero with the village illustration as its
 background and a bold **Rautia People** headline, serif section titles,
 word-by-word lead reveals on scroll, and text-link calls to action — no
-filled buttons, no glass pills. The admin portal keeps the warm-paper
+filled buttons, no glass pills. The black footer carries a hand-drawn
+Odisha skyline in gold line art (`src/components/OdishaSkyline.tsx`):
+the Jagannath shikhara, a tiered shrine, the Dhauli stupa, the
+Mukteswara torana arch, the Konark wheel and a tiered temple, under the
+sun and the waves. The admin portal keeps the warm-paper
 Liquid Glass look (Fraunces display type with Inter body, terracotta +
 deep green + gold). Responsive from phone (390px) to desktop.

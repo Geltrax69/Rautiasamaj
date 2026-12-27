@@ -14,6 +14,13 @@
 > for that repo before they resolve. The logo lives in
 > `logo-concepts/` (checkpoint, not shipped yet — the kit is built
 > after the user picks a direction).
+> Odisha touch (same day): a hand-drawn skyline of the state's temples
+> and monuments in gold line art across the top of the black footer
+> (`src/components/OdishaSkyline.tsx`, original drawing, no asset
+> copied) — Jagannath shikhara with its flag, a tiered shrine, the
+> Dhauli stupa, the Mukteswara torana arch, the Konark wheel and a
+> tiered temple, under the sun, birds and the waves. The sun turns
+> slowly; the rest is still.
 
 World: warm paper seen through Apple Liquid Glass. A community record,
 read in daylight — the ground is paper (#F7F3EA), the ink is warm black,

@@ -820,7 +820,14 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 .site-oui .oui-empty { grid-column: 1 / -1; padding: 48px; text-align: center; color: #8a8a8a; border: 1px dashed #ddd; }
 
 /* footer — solid black, big sign-off line */
-.site-oui .oui-footer { background: #000; color: #fff; padding: 96px 0 48px; }
+.site-oui .oui-footer { background: #000; color: #fff; padding: 0 0 48px; }
+/* Odisha skyline band: gold line art, full-bleed across the footer top.
+   The sun in it turns slowly; everything else is still. */
+.site-oui .oui-footer-skyline { color: #c9a227; padding: 72px 0 0; }
+.site-oui .oui-footer-skyline svg { display: block; width: 100%; height: auto; }
+.site-oui .oui-sky-sun { transform-box: fill-box; transform-origin: center; animation: oui-sun-spin 60s linear infinite; }
+@keyframes oui-sun-spin { to { transform: rotate(360deg); } }
+.site-oui .oui-footer .wrap { padding-top: 72px; }
 .site-oui .oui-footer-big { font-weight: 700; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -0.03em; color: #fff; margin: 0 0 64px; }
 .site-oui .oui-footer-row { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
 .site-oui .oui-footer .oui-wordmark { color: #fff; }
@@ -858,7 +865,7 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
   .site-oui .oui-hero-cta { flex-direction: column; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-oui .oui-hero-bg-img, .site-oui .oui-scroll-line { animation: none; }
+  .site-oui .oui-hero-bg-img, .site-oui .oui-scroll-line, .site-oui .oui-sky-sun { animation: none; }
   .site-oui .w-word { transition: none; transform: none; }
   .site-oui .oui-hero-sub, .site-oui .oui-hero-cta { transition: none; opacity: 1; transform: none; }
   .site-oui .oui-hero-veil { display: none; }

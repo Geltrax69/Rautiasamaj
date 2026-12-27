@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Reveal from '../components/Reveal';
+import OdishaSkyline from '../components/OdishaSkyline';
 import { CONTENT, LANGS, LOCALES, UI, type Lang, type UiStrings } from '../i18n';
 import {
   loadMedia,
@@ -441,6 +442,14 @@ export default function PublicSite({
       </main>
 
       <footer className="oui-footer">
+        {/* Odisha touch: a hand-drawn skyline of the state's temples and
+            monuments — Jagannath, Dhauli, the torana arch, the Konark
+            wheel — in gold line art across the top of the footer. */}
+        <div className="oui-footer-skyline">
+          <Reveal>
+            <OdishaSkyline />
+          </Reveal>
+        </div>
         <div className="wrap">
           <p className="oui-footer-big">{t.heroTitle}</p>
           <div className="oui-footer-row">
