@@ -747,7 +747,7 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 /* Hero background: the village illustration full-bleed, with a slow
    Ken Burns drift and a dark shade so the white headline stays readable. */
 .site-oui .oui-hero-bg { position: absolute; inset: -6%; will-change: transform; }
-.site-oui .oui-hero-bg-img { position: absolute; inset: 0; background: url(/images/fields.jpg) center 62% / cover no-repeat; animation: oui-hero-kenburns 18s ease-in-out infinite alternate; }
+.site-oui .oui-hero-bg-img { position: absolute; inset: 0; background: url(/images/fields.jpg) center 62% / cover no-repeat; background-image: image-set(url(/images/fields.webp) type("image/webp"), url(/images/fields.jpg) type("image/jpeg")); animation: oui-hero-kenburns 18s ease-in-out infinite alternate; }
 @keyframes oui-hero-kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
 .site-oui .oui-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 14, 22, 0.58) 0%, rgba(8, 14, 22, 0.32) 42%, rgba(8, 14, 22, 0.68) 100%); }
 .site-oui .oui-hero-copy { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 20px 40px; color: #fff; will-change: transform, opacity; }
@@ -903,3 +903,6 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
   .site-oui .oui-hero-sub, .site-oui .oui-hero-cta { transition: none; opacity: 1; transform: none; }
   .site-oui .oui-hero-veil { display: none; }
 }
+
+/* Shown while the lazily-loaded admin chunk downloads. */
+.admin-loading { min-height: 100svh; display: grid; place-items: center; background: #fdfbf3; color: #8a6d1f; font-size: 1rem; }

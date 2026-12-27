@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import PublicSite from './pages/PublicSite';
-import Admin from './pages/Admin';
 import { UI, type Lang } from './i18n';
+
+// The admin portal is a separate chunk, loaded only when the hash
+// route is #/admin — the public site never downloads it. (2026-12-27
+// perf pass: this was the biggest single cut to the first-load JS.)
+const Admin = lazy(() => import('./pages/Admin'));
 
 // Hash routing so the site works from any static host with no rewrites:
 //   #/        public site
@@ -79,7 +83,9 @@ export default function App() {
   }, [lang]);
 
   return page === 'admin' ? (
-    <Admin />
+    <Suspense fallback={<div className="admin-loading">Loading…</div>}>
+      <Admin />
+    </Suspense>
   ) : (
     <PublicSite lang={lang} leaving={leaving} onLangChange={handleLangChange} />
   );
