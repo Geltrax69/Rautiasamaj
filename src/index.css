@@ -700,6 +700,12 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 .site-oui .oui-header-inner { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 24px; }
 .site-oui .oui-wordmark { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: inherit; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
 .site-oui .oui-logo { width: 28px; height: 28px; flex: none; }
+/* Footer wordmark: the mark is sized by height (1.5rem, so its ink
+   stays the same height as before the viewBox crop) and nudged 1px
+   up, which puts the artwork's centre on the name's cap centre —
+   measured in the browser, the cap centre sits ~1px above the line
+   box centre that flex aligns to. */
+.site-oui .oui-footer .oui-logo { width: auto; height: 1.5rem; transform: translateY(-1px); }
 .site-oui .oui-nav { display: flex; gap: 36px; }
 .site-oui .oui-nav a { color: inherit; text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
 .site-oui .oui-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }

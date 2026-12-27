@@ -250,7 +250,7 @@ export default function PublicSite({
     <div ref={rootRef} className={`site-oui${leaving ? ' is-leaving' : ''}`}>
       <header className={`oui-header${solid ? ' is-solid' : ''}`}>
         <div className="wrap oui-header-inner">
-          <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><LogoMark className="oui-logo" /><span>Rautia.</span></a>
+          <a className="oui-wordmark" href="#/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>Rautia.</span></a>
           <nav className={`oui-nav${menuOpen ? ' open' : ''}`} aria-label="Sections">
             <a href="#history" onClick={() => setMenuOpen(false)}>{t.navHistory}</a>
             <a href="#lives" onClick={() => setMenuOpen(false)}>{t.navLives}</a>
