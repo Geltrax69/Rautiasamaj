@@ -711,15 +711,22 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 .site-oui .lang-text-btn.active { opacity: 1; font-weight: 700; }
 .site-oui .lang-text-btn.active::after { transform: scaleX(1); }
 
-/* Language switch: a short GSAP-style fade-and-rise (power3.out easing),
-   transform + opacity only — no layout work, no new dependency, and it
-   replays every time the language changes. Sections stagger slightly,
-   like a GSAP stagger. */
+/* Language switch, part 1 — fade OUT before the text changes, so the
+   switch never blinks. The new text then fades in via .is-switching. */
+.site-oui.is-leaving .oui-header,
+.site-oui.is-leaving .oui-facts,
+.site-oui.is-leaving .oui-section,
+.site-oui.is-leaving .oui-footer { opacity: 0; transform: translateY(-10px); transition: opacity 200ms ease, transform 200ms ease; }
+
+/* Language switch, part 2 — a short GSAP-style fade-and-rise
+   (power3.out easing), transform + opacity only — no layout work, no
+   new dependency, and it replays every time the language changes.
+   Sections stagger slightly, like a GSAP stagger. */
 @keyframes oui-lang-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 .site-oui.is-switching .oui-hero-copy,
 .site-oui.is-switching .oui-facts,
 .site-oui.is-switching .oui-section,
-.site-oui.is-switching .oui-footer { animation: oui-lang-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-oui.is-switching .oui-footer { animation: oui-lang-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .site-oui.is-switching .oui-section:nth-of-type(3) { animation-delay: 0.05s; }
 .site-oui.is-switching .oui-section:nth-of-type(4) { animation-delay: 0.1s; }
 .site-oui.is-switching .oui-section:nth-of-type(5) { animation-delay: 0.15s; }
@@ -832,11 +839,18 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
 /* footer — solid black, big sign-off line */
 .site-oui .oui-footer { background: #000; color: #fff; padding: 0 0 48px; }
 /* Odisha skyline band: gold line art, full-bleed across the footer top.
-   The sun in it turns slowly; everything else is still. */
+   The art itself is the Sepak Takraw site's (see OdishaSkyline.tsx);
+   its motion (flag wave, wheel and sun spin, wave drift) is ported
+   from that repo too. */
 .site-oui .oui-footer-skyline { color: #c9a227; padding: 72px 0 0; }
 .site-oui .oui-footer-skyline svg { display: block; width: 100%; height: auto; }
-.site-oui .oui-sky-sun { transform-box: fill-box; transform-origin: center; animation: oui-sun-spin 60s linear infinite; }
-@keyframes oui-sun-spin { to { transform: rotate(360deg); } }
+@keyframes odisha-spin { to { transform: rotate(360deg); } }
+.site-oui .odisha-spin { animation: odisha-spin 60s linear infinite; }
+@keyframes odisha-flag { to { transform: skewY(7deg) scaleX(0.9); } }
+.site-oui .odisha-flag { transform-origin: 150px -14px; animation: odisha-flag 1.8s ease-in-out infinite alternate; }
+@keyframes odisha-wave { to { transform: translateX(40px); } }
+.site-oui .odisha-wave { animation: odisha-wave 4s linear infinite; }
+.site-oui .odisha-wave-back { animation-duration: 7s; animation-direction: reverse; }
 .site-oui .oui-footer .wrap { padding-top: 72px; }
 .site-oui .oui-footer-big { font-weight: 700; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -0.03em; color: #fff; margin: 0 0 64px; }
 .site-oui .oui-footer-row { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
@@ -874,7 +888,7 @@ html[lang="or"] .site-oui :is(h1, h2, h3, .oui-title, .oui-hero-title) {
   .site-oui .oui-hero-cta { flex-direction: column; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-oui .oui-hero-bg-img, .site-oui .oui-scroll-line, .site-oui .oui-sky-sun, .site-oui .lang-text-btn::after { animation: none; transition: none; }
+  .site-oui .oui-hero-bg-img, .site-oui .oui-scroll-line, .site-oui .odisha-spin, .site-oui .odisha-flag, .site-oui .odisha-wave, .site-oui .lang-text-btn::after { animation: none; transition: none; }
   .site-oui.is-switching .oui-hero-copy,
   .site-oui.is-switching .oui-facts,
   .site-oui.is-switching .oui-section,

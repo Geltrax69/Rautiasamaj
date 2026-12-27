@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PublicSite from './pages/PublicSite';
 import Admin from './pages/Admin';
 import { UI, type Lang } from './i18n';
@@ -25,6 +25,27 @@ function initialLang(): Lang {
 export default function App() {
   const [page, setPage] = useState(route);
   const [lang, setLang] = useState<Lang>(initialLang);
+  // Language switch, staged so it never blinks: the page fades out
+  // first (PublicSite gets `leaving`), the text swaps 200 ms later,
+  // then the new text fades in. Rapid taps cancel the pending swap.
+  const [leaving, setLeaving] = useState(false);
+  const leaveTimer = useRef<number | null>(null);
+
+  const handleLangChange = (next: Lang) => {
+    if (next === lang || leaving) return;
+    setLeaving(true);
+    leaveTimer.current = window.setTimeout(() => {
+      setLang(next);
+      setLeaving(false);
+    }, 200);
+  };
+
+  useEffect(
+    () => () => {
+      if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     // Only reset the scroll when the ROUTE changes (#/ <-> #/admin).
@@ -60,6 +81,6 @@ export default function App() {
   return page === 'admin' ? (
     <Admin />
   ) : (
-    <PublicSite lang={lang} onLangChange={setLang} />
+    <PublicSite lang={lang} leaving={leaving} onLangChange={handleLangChange} />
   );
 }
